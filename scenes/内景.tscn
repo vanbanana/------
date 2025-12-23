@@ -1,0 +1,29 @@
+[gd_scene load_steps=5 format=3 uid="uid://b1hewbjauxa1y"]
+
+[ext_resource type="Texture2D" uid="uid://bj7840vpwjk8k" path="res://内景.png" id="1_2owym"]
+[ext_resource type="PackedScene" uid="uid://dq1n43t1qafvl" path="res://scenes/player.tscn" id="2_08fvl"]
+[ext_resource type="PackedScene" uid="uid://0vrer70pv4ex" path="res://scenes/nextbutton.tscn" id="3_t2p7t"]
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_tjclk"]
+
+[node name="内景" type="Node2D"]
+
+[node name="内景" type="Sprite2D" parent="."]
+position = Vector2(733.00006, 320)
+scale = Vector2(0.56953126, 0.776699)
+texture = ExtResource("1_2owym")
+
+[node name="player" parent="." instance=ExtResource("2_08fvl")]
+position = Vector2(1108, 461)
+scale = Vector2(0.6, 0.6)
+
+[node name="StaticBody2D" type="StaticBody2D" parent="."]
+position = Vector2(184, 772)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D"]
+position = Vector2(539, -155)
+shape = SubResource("WorldBoundaryShape2D_tjclk")
+
+[node name="Area2D" parent="." instance=ExtResource("3_t2p7t")]
+position = Vector2(609, 463)
+scale = Vector2(0.5, 0.5)

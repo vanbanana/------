@@ -1,0 +1,161 @@
+[gd_scene load_steps=15 format=3 uid="uid://biknmqqtm2jsu"]
+
+[ext_resource type="Texture2D" uid="uid://bcfrq81qbek28" path="res://内景1.png" id="1_iywne"]
+[ext_resource type="Texture2D" uid="uid://ld8j58i1o4ak" path="res://background.png" id="1_uwrxv"]
+[ext_resource type="PackedScene" uid="uid://baoxlcmenefqh" path="res://scenes/女员工.tscn" id="2_iywne"]
+[ext_resource type="PackedScene" uid="uid://dl4g2ttakqjw2" path="res://scenes/airwall.tscn" id="2_p57ef"]
+[ext_resource type="PackedScene" uid="uid://bhsaspi38pmmu" path="res://scenes/windows.tscn" id="3_lbhrr"]
+[ext_resource type="Texture2D" uid="uid://bi35j4acmqg4g" path="res://镜框.png" id="4_lbhrr"]
+[ext_resource type="Script" uid="uid://dtuplyfpv6qa8" path="res://script/point_light.gd" id="5_vtaks"]
+[ext_resource type="PackedScene" uid="uid://ctwhi2p1ur1ow" path="res://scenes/dog.tscn" id="7_u5sy4"]
+[ext_resource type="PackedScene" uid="uid://btsdwkcdyifco" path="res://scenes/button.tscn" id="8_gee14"]
+[ext_resource type="PackedScene" uid="uid://dq1n43t1qafvl" path="res://scenes/player.tscn" id="9_0tnpc"]
+
+[sub_resource type="Gradient" id="Gradient_p57ef"]
+offsets = PackedFloat32Array(0.016666668, 1)
+colors = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_u5sy4"]
+gradient = SubResource("Gradient_p57ef")
+fill = 1
+fill_from = Vector2(0.5726496, 0.4871795)
+fill_to = Vector2(0.6965812, 0.18803419)
+
+[sub_resource type="Gradient" id="Gradient_yqjtg"]
+colors = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_lnu2h"]
+gradient = SubResource("Gradient_yqjtg")
+fill = 1
+fill_from = Vector2(0.47863248, 0.48290598)
+fill_to = Vector2(0.7905983, 0.1965812)
+
+[node name="Node2D" type="Node2D"]
+
+[node name="内景1" type="Sprite2D" parent="."]
+position = Vector2(33, -1285)
+texture = ExtResource("1_iywne")
+
+[node name="airwall2" parent="." groups=["walls"] instance=ExtResource("2_p57ef")]
+position = Vector2(-672.00006, -1276)
+rotation = 1.5618404
+scale = Vector2(5.3822317, 11.840648)
+skew = 0.0018464327
+collision_layer = 8
+collision_mask = 8
+
+[node name="airwall" parent="." groups=["walls"] instance=ExtResource("2_p57ef")]
+position = Vector2(706.99994, -1255)
+rotation = -1.5733417
+scale = Vector2(5.3306766, 6.739785)
+collision_layer = 8
+collision_mask = 8
+
+[node name="PointLight2D6" type="PointLight2D" parent="."]
+position = Vector2(428.99997, -1281.0001)
+rotation = 3.133237
+scale = Vector2(4.451937, 4.9906044)
+skew = 0.0026342869
+energy = 1.64
+texture = SubResource("GradientTexture2D_u5sy4")
+texture_scale = 0.85
+
+[node name="PointLight2D" type="PointLight2D" parent="."]
+position = Vector2(-397, -1282.0001)
+rotation = -1.5741924
+scale = Vector2(4.85544, 4.669845)
+color = Color(0.8980392, 0.5411765, 0.019607844, 1)
+energy = 1.64
+texture = SubResource("GradientTexture2D_u5sy4")
+texture_scale = 0.85
+
+[node name="女员工" parent="." instance=ExtResource("2_iywne")]
+position = Vector2(-367.00003, -1112)
+scale = Vector2(0.43590692, 0.39649388)
+collision_layer = 8
+collision_mask = 8
+metadata/_edit_lock_ = true
+
+[node name="Background" type="Sprite2D" parent="."]
+position = Vector2(6.0000763, -961.00006)
+scale = Vector2(0.49399996, 0.5534189)
+texture = ExtResource("1_uwrxv")
+metadata/_edit_lock_ = true
+
+[node name="PointLight2D5" type="PointLight2D" parent="."]
+position = Vector2(150.99998, -1265)
+scale = Vector2(-2.2818518, -2.9706118)
+color = Color(1, 0.65882355, 0.047058824, 1)
+energy = 2.09
+range_z_min = -4096
+texture = SubResource("GradientTexture2D_lnu2h")
+script = ExtResource("5_vtaks")
+
+[node name="PointLight2D4" type="PointLight2D" parent="."]
+position = Vector2(-136, -1271)
+scale = Vector2(2.7930903, 3.2016916)
+color = Color(1, 0.65882355, 0.047058824, 1)
+energy = 2.93
+texture = SubResource("GradientTexture2D_lnu2h")
+script = ExtResource("5_vtaks")
+
+[node name="Camera2D" type="Camera2D" parent="."]
+position = Vector2(5, -1061)
+zoom = Vector2(0.78, 0.78)
+
+[node name="Sprite2D2" parent="." instance=ExtResource("3_lbhrr")]
+position = Vector2(338.50003, -1211.5)
+scale = Vector2(0.18591374, 0.18794751)
+metadata/_edit_lock_ = true
+
+[node name="Sprite2D" parent="." instance=ExtResource("3_lbhrr")]
+self_modulate = Color(0.97655255, 1.0964829, 1.0964829, 0.58000004)
+position = Vector2(-327.5, -1216)
+scale = Vector2(0.20114213, 0.18973744)
+metadata/_edit_lock_ = true
+
+[node name="PointLight2D3" type="PointLight2D" parent="."]
+position = Vector2(113, -158.00002)
+scale = Vector2(0.73437506, 1.515625)
+color = Color(1, 0.65882355, 0.047058824, 1)
+energy = 3.5
+texture = SubResource("GradientTexture2D_lnu2h")
+
+[node name="PointLight2D2" type="PointLight2D" parent="."]
+position = Vector2(-107, -157.00002)
+scale = Vector2(1.2343749, 1.5703127)
+color = Color(1, 0.65882355, 0.047058824, 1)
+energy = 3.5
+texture = SubResource("GradientTexture2D_lnu2h")
+
+[node name="镜框2" type="Sprite2D" parent="."]
+position = Vector2(340, -1210.5)
+scale = Vector2(0.18401018, 0.18675423)
+texture = ExtResource("4_lbhrr")
+
+[node name="镜框" type="Sprite2D" parent="."]
+position = Vector2(-323.5, -1222.5)
+scale = Vector2(0.20114215, 0.19630069)
+texture = ExtResource("4_lbhrr")
+
+[node name="dog" parent="." instance=ExtResource("7_u5sy4")]
+position = Vector2(-123, -901.00006)
+scale = Vector2(0.20605034, 0.20605034)
+
+[node name="airwall3" parent="." instance=ExtResource("2_p57ef")]
+position = Vector2(15, -775)
+rotation = -0.0044677267
+scale = Vector2(5.3306766, 6.7397857)
+
+[node name="botton" parent="." instance=ExtResource("8_gee14")]
+position = Vector2(94, -1066)
+scale = Vector2(0.11339901, 0.11339901)
+collision_layer = 4
+collision_mask = 4
+
+[node name="player" parent="." groups=["player"] instance=ExtResource("9_0tnpc")]
+position = Vector2(288, -939)
+rotation = -0.004467726
+scale = Vector2(0.505, 0.6)
+collision_layer = 4
+collision_mask = 5

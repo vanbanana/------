@@ -1,0 +1,144 @@
+[gd_scene load_steps=21 format=3 uid="uid://baoxlcmenefqh"]
+
+[ext_resource type="Script" uid="uid://b7yqng3rptxqr" path="res://scenes/女员工.gd" id="1_y7awx"]
+[ext_resource type="Texture2D" uid="uid://m0ra62vya0go" path="res://sprite-sheet (2).png" id="2_y7awx"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cumku"]
+atlas = ExtResource("2_y7awx")
+region = Rect2(0, 0, 721, 1281)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gt5a3"]
+atlas = ExtResource("2_y7awx")
+region = Rect2(721, 0, 721, 1281)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_q6db7"]
+atlas = ExtResource("2_y7awx")
+region = Rect2(1442, 0, 721, 1281)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_el4fa"]
+atlas = ExtResource("2_y7awx")
+region = Rect2(2163, 0, 721, 1281)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kfyb6"]
+atlas = ExtResource("2_y7awx")
+region = Rect2(0, 1281, 721, 1281)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_k5kyf"]
+atlas = ExtResource("2_y7awx")
+region = Rect2(721, 1281, 721, 1281)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_eqcv6"]
+atlas = ExtResource("2_y7awx")
+region = Rect2(1442, 1281, 721, 1281)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gmnjd"]
+atlas = ExtResource("2_y7awx")
+region = Rect2(2163, 1281, 721, 1281)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_58mew"]
+atlas = ExtResource("2_y7awx")
+region = Rect2(0, 2562, 721, 1281)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_odxgo"]
+atlas = ExtResource("2_y7awx")
+region = Rect2(721, 2562, 721, 1281)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rlkkx"]
+atlas = ExtResource("2_y7awx")
+region = Rect2(1442, 2562, 721, 1281)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6242j"]
+atlas = ExtResource("2_y7awx")
+region = Rect2(2163, 2562, 721, 1281)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kw6bg"]
+atlas = ExtResource("2_y7awx")
+region = Rect2(0, 0, 721, 1281)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gopjy"]
+atlas = ExtResource("2_y7awx")
+region = Rect2(721, 0, 721, 1281)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_uqrci"]
+atlas = ExtResource("2_y7awx")
+region = Rect2(1442, 0, 721, 1281)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3dsru"]
+atlas = ExtResource("2_y7awx")
+region = Rect2(2163, 0, 721, 1281)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_wmooj"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cumku")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gt5a3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_q6db7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_el4fa")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kfyb6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_k5kyf")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_eqcv6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gmnjd")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_58mew")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_odxgo")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rlkkx")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6242j")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kw6bg")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gopjy")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_uqrci")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3dsru")
+}],
+"loop": true,
+"name": &"default",
+"speed": 10.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_5u2pg"]
+size = Vector2(222, 1086)
+
+[node name="CharacterBody2D" type="CharacterBody2D"]
+script = ExtResource("1_y7awx")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_wmooj")
+autoplay = "default"
+frame_progress = 0.4977337
+flip_h = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(-90, -10)
+shape = SubResource("RectangleShape2D_5u2pg")
+
+[node name="Timer" type="Timer" parent="."]
+wait_time = 0.3
+one_shot = true

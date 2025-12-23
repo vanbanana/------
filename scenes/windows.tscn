@@ -1,0 +1,10 @@
+[gd_scene load_steps=3 format=3 uid="uid://bhsaspi38pmmu"]
+
+[ext_resource type="Texture2D" uid="uid://knh3ufg01out" path="res://窗户.png" id="1_22j4m"]
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_22j4m"]
+
+[node name="Sprite2D" type="Sprite2D"]
+self_modulate = Color(1.2238346, 1.5229772, 1.5229772, 0.50980395)
+material = SubResource("CanvasItemMaterial_22j4m")
+texture = ExtResource("1_22j4m")
